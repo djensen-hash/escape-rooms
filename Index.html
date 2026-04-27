@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { margin: 0; display: flex; font-family: sans-serif; height: 100vh; overflow: hidden; }
+        #game-container { flex: 3; background: url('https://raw.githubusercontent.com/google/generative-ai-docs/main/site/en/gemini-api/docs/images/playground.jpg') center/cover; }
+        #sidebar { flex: 1; padding: 20px; background: #e1f5fe; border-left: 2px solid #000; display: flex; flex-direction: column; gap: 15px; }
+        input, select { width: 100%; padding: 10px; border: 2px solid #333; }
+        button { padding: 15px; background: #0277bd; color: white; border: none; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div id="game-container"></div>
+    <div id="sidebar">
+        <h2>Control Panel</h2>
+        <label>Hopscotch Code (Missing #):</label>
+        <input type="number" id="hopscotch" placeholder="?">
+        <label>Sandbox Keypad:</label>
+        <input type="text" id="sandbox" placeholder="####">
+        <label>Lunchbox Colors:</label>
+        <select id="lunchbox">
+            <option>Select Order</option>
+            <option>Green, Blue, Red, Yellow</option>
+        </select>
+        <label>Final Exit Code:</label>
+        <input type="text" id="final" placeholder="####">
+        <button onclick="checkAnswers()">Submit All Codes</button>
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function checkAnswers() {
+            const h = document.getElementById('hopscotch').value;
+            const s = document.getElementById('sandbox').value;
+            const l = document.getElementById('lunchbox').value;
+            const f = document.getElementById('final').value;
+            
+            if(h == "12" && s == "20" && l == "Green, Blue, Red, Yellow" && f == "2420") {
+                document.getElementById('message').innerText = "SUCCESS! The Gate is Open!";
+                document.getElementById('message').style.color = "green";
+            } else {
+                document.getElementById('message').innerText = "Access Denied. Try again!";
+                document.getElementById('message').style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
